@@ -81,7 +81,7 @@ class Images(unittest.TestCase):
         self.assertTrue(all(x.get("likely_chart") for x in m))
 
     def test_demo(self):
-        r = run(ROOT / "examples/demo/fig2.png", ROOT / "examples/demo/fig3.png")
+        r = run(ROOT / "tests/fixtures/single/fig2.png", ROOT / "tests/fixtures/single/fig3.png")
         self.assertFalse(any("likely_chart" in m for m in r["matches"]))
         self.assertEqual(sorted((m["a"], m["b"], m["transform"]["flipped"]) for m in r["matches"]),
                          [("fig2.png", "fig2.png", True), ("fig2.png", "fig3.png", False), ("fig2.png", "fig3.png", True)])

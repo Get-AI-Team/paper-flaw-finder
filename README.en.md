@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.en.svg" alt="Paper Flaw Finder · Find the flaws in your paper" width="100%"></p>
 
-<p align="center"><a href="README.md">简体中文</a> · <b>English</b> · <a href="https://get-ai-team.github.io/paper-flaw-finder/en/">Website</a> · <a href="https://get-ai-team.github.io/paper-flaw-finder/en/demo/">Sample report</a></p>
+<p align="center"><a href="README.md">简体中文</a> · <b>English</b> · <a href="https://get-ai-team.github.io/paper-flaw-finder/en/">Website</a> · <a href="https://get-ai-team.github.io/paper-flaw-finder/en/demo/">Case reports</a></p>
 
 **Paper Flaw Finder** is an open-source skill from [Get Run](https://get-apikey.com/). Check statistics, figures, data and references in one manuscript or compare open papers. Each finding points to the source, explains how it affects the conclusions and suggests what to verify.
 
@@ -33,15 +33,16 @@ npx skills add Get-AI-Team/paper-flaw-finder
 
 Use Python 3.10 or later. Install [uv](https://docs.astral.sh/uv/) for images, Excel files and batch checks. Reviewing figures requires a model that can see images.
 
-## How a finding works
+## Real cases
 
-The [fictional sample manuscript](examples/demo/paper.md) reports t(30) = 1.85 and p = .041 for a water maze experiment. The methods specify a two-sided test at .05.
+Both articles were retracted before these checks. Data Colada first reported the patterns.
 
-> **Critical conflict · The test does not support the stated result**
->
-> Recomputing the two-sided p value gives about .074. This test is the only statistical evidence for the spatial memory claim. Check group assignments, individual latencies and the original statistical output before revising the result.
+- [PNAS · Study 3](https://get-ai-team.github.io/paper-flaw-finder/en/#pnas) — Among 13,488 first-car mileage records, the highest distance is 49,997 miles. The ten 5,000-mile intervals below 50,000 have similar counts. [Paper](https://doi.org/10.1073/pnas.1209746109) · [Retraction notice](https://doi.org/10.1073/pnas.2115397118)
+- [Psychological Science · Study 4](https://get-ai-team.github.io/paper-flaw-finder/en/#psych) — Thirteen rows break the sort order. All thirteen belong to the same group. [Paper](https://doi.org/10.1177/0956797614520714) · [Retraction notice](https://doi.org/10.1177/09567976231187595)
 
-The same paper uses an identical image in Figures 2A and 3A. The caption explicitly documents a shared control, so the report marks this match as explained. See the [single-paper report](examples/demo/report.md) and [answer key](examples/demo/answers.md) in Chinese.
+[Data and commands](examples/cases/us.md) · [Two more cases in Chinese](examples/cases/china.md)
+
+## Checks
 
 | Check | What the skill examines |
 | --- | --- |
@@ -57,9 +58,9 @@ Select papers by researcher, ORCID or institution. The skill checks ambiguous id
 
 The agent reviews matches against the source papers and compares figures and numbers across studies. Single-paper reports default to `paper-review.md`. Batch reports are self-contained HTML files. See the [batch instructions](skills/paper-flaw-finder/references/batch.md).
 
-<p align="center"><a href="https://get-ai-team.github.io/paper-flaw-finder/en/demo/"><img src="site/img/report.en.webp" alt="Findings for 24 fictional papers, with navigation by paper and year" width="860"></a></p>
+<p align="center"><a href="https://get-ai-team.github.io/paper-flaw-finder/en/demo/"><img src="site/img/report.en.webp" alt="Checks of four published papers with source data and journal notices" width="860"></a></p>
 
-[Open the sample report](https://get-ai-team.github.io/paper-flaw-finder/en/demo/). The people, institution, papers, images and data are all fictional.
+[Open the case reports](https://get-ai-team.github.io/paper-flaw-finder/en/demo/). Explore the four retracted articles and their public records.
 
 ## Review criteria
 

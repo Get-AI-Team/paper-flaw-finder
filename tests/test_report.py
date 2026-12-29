@@ -47,7 +47,7 @@ class Validate(unittest.TestCase):
     def test_demo_grades(self):
         """验证两个语言版本对同一项发现给出相同的复核等级。"""
         for lang in ("zh", "en"):
-            data = json.loads((ROOT / f"examples/batch-demo/review.{lang}.json").read_text())
+            data = json.loads((ROOT / f"tests/fixtures/batch/review.{lang}.json").read_text())
             self.assertEqual({k: v["grade"] for k, v in data["leads"].items()}, {
                 "p03-1": "unclear", "p06-1": "important", "x1": "important",
                 "p09-1": "critical", "p13-1": "error", "p02-1": "cleared", "p07-1": "cleared",
@@ -61,16 +61,19 @@ class Page(unittest.TestCase):
         self.assertNotIn("<img", s)
         self.assertIn("alert(1)", html.unescape(s))
 
-    def test_published_samples(self):
-        """网站上的示例报告：标明虚构，不被搜索引擎收录，导航的每个目标都存在，不从外部加载东西。"""
-        for f, word in (("site/demo/index.html", "全部虚构"), ("site/en/demo/index.html", "all fictional")):
+    def test_published_cases(self):
+        """确保中英文复核报告只展示四篇公开论文，原文、撤稿记录和站内锚点均保留。"""
+        for f in ("site/demo/index.html", "site/en/demo/index.html"):
             page = (ROOT / f).read_text(encoding="utf-8")
-            self.assertIn(word, page)
             self.assertIn("noindex", page)
-            ids = set(re.findall(r'\bid="([^"]+)"', page))
-            links = set(re.findall(r'href="#([^"]+)"', page))
-            self.assertGreaterEqual(len(links), 26)
-            self.assertLessEqual(links, ids)
+            self.assertNotRegex(page, r"虚构|fictional|XQ-17|正念训练|mindfulness")
+            ids = set(re.findall(r'<section id="([^"]+)"', page))
+            self.assertEqual(ids, {"overview", "scope", "nature", "cancer", "pnas", "psych"})
+            self.assertLessEqual(set(re.findall(r'href="#([^"]+)"', page)), ids)
+            for source in ("s41586-024-08248-5", "s41586-026-10942-5", "s43018-023-00715-8",
+                           "s43018-026-01224-0", "pnas.1209746109", "pnas.2115397118",
+                           "0956797614520714", "09567976231187595"):
+                self.assertIn(source, page)
             self.assertFalse(re.findall(r'(?:src|srcset)="(?!data:)[^"]+', page))
             self.assertFalse(re.findall(r'<link[^>]+href="https?:', page))
 

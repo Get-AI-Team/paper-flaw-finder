@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="论文查漏 · 一个 Skill，找出论文里的漏洞" width="100%"></p>
 
-<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a> · <a href="https://get-ai-team.github.io/paper-flaw-finder/">项目网站</a> · <a href="https://get-ai-team.github.io/paper-flaw-finder/demo/">示例报告</a></p>
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a> · <a href="https://get-ai-team.github.io/paper-flaw-finder/">项目网站</a> · <a href="https://get-ai-team.github.io/paper-flaw-finder/demo/">真实案例报告</a></p>
 
 **论文查漏（Paper Flaw Finder）** 是 [Get Run](https://get-apikey.com/) 发起的开源 Skill。它核对统计结果、图片、原始数据和参考文献，指出问题在原文哪里、影响哪项结论，以及接下来如何复核。支持单篇稿件和多篇公开论文。
 
@@ -33,15 +33,16 @@ npx skills add Get-AI-Team/paper-flaw-finder
 
 需要 Python 3.10 或以上版本。检查图片、读取 Excel 或批量处理时还需要 [uv](https://docs.astral.sh/uv/)。复核图像需要能看图的模型。
 
-## 一处问题如何复核
+## 真实案例
 
-[虚构的演示论文](examples/demo/paper.md)报告了水迷宫的结果，t(30) = 1.85，p = .041。论文指定双侧检验，显著性水平为 .05。
+这两篇论文均有学校通报和期刊撤稿声明。以下展示对公开数据的复核，结果公布在先。
 
-> **重大矛盾 · 水迷宫检验与结论不一致**
->
-> 按给出的 t 值和自由度重算，双侧 p 约为 .074。该检验是“改善空间记忆”的唯一统计依据，现有结果不能支持显著差异。请核对分组、每只动物的潜伏期和统计输出，再修订相应结论。
+- [同济大学 · Nature](https://get-ai-team.github.io/paper-flaw-finder/#nature)　图 4c 与扩展数据图 6m 的 35 对数值，按表格顺序逐行相减，差值全部为 5。[原文](https://www.nature.com/articles/s41586-024-08248-5) · [撤稿声明](https://www.nature.com/articles/s41586-026-10942-5)
+- [南开大学 · Nature Cancer](https://get-ai-team.github.io/paper-flaw-finder/#cancer)　图 5m 最后两组的 8 对数值中，7 对的整数部分不同，小数部分相同。[原文](https://www.nature.com/articles/s43018-023-00715-8) · [撤稿声明](https://www.nature.com/articles/s43018-026-01224-0)
 
-同一篇论文里，图 2A 与图 3A 完全相同。图注已说明两组共用对照，这一项为“已合理解释”。查看[完整单篇报告](examples/demo/report.md)和[示例答案](examples/demo/answers.md)。
+[查看数据来源和复现步骤](examples/cases/china.md) · [查看另外两篇美国案例](examples/cases/us.md)
+
+## 检查内容
 
 | 检查项目 | 检查方式 |
 | --- | --- |
@@ -57,9 +58,9 @@ npx skills add Get-AI-Team/paper-flaw-finder
 
 单篇报告默认保存为 `paper-review.md`，批量报告为可离线查看的单个 HTML 文件。详见[批量流程](skills/paper-flaw-finder/references/batch.md)。
 
-<p align="center"><a href="https://get-ai-team.github.io/paper-flaw-finder/demo/"><img src="site/img/report.zh.webp" alt="24 篇虚构论文的检查报告，按年份查看论文并定位复核依据" width="860"></a></p>
+<p align="center"><a href="https://get-ai-team.github.io/paper-flaw-finder/demo/"><img src="site/img/report.zh.webp" alt="四篇真实论文的复核报告，含数据位置、计算过程和撤稿记录" width="860"></a></p>
 
-[打开示例报告](https://get-ai-team.github.io/paper-flaw-finder/demo/)。人物、机构、论文、图片和数据全部虚构。
+[打开真实案例报告](https://get-ai-team.github.io/paper-flaw-finder/demo/)，逐篇查看上述四篇已撤稿论文的公开数据及复核过程。
 
 ## 如何理解报告
 

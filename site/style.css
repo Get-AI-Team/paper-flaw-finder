@@ -195,3 +195,27 @@ footer .sponsor{margin-right:auto}
   .checks{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 把数值复核与期刊、学校发布的结论分列，原始链接始终可见。 */
+#cases{padding-top:clamp(56px,7vw,94px)}
+.case-intro{max-width:46em;margin-top:14px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:clamp(38px,5vw,70px);border-top:1px solid var(--line)}
+.case:first-of-type{margin-top:36px}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case h3{font-size:clamp(24px,2.25vw,32px);margin-bottom:12px}
+.case p+p{margin-top:15px}
+.case .citation,.case .record,.sources{font-size:14px;overflow-wrap:anywhere}
+.case .citation{padding-top:16px;border-top:1px solid var(--line)}
+.case .citation a,.sources a{text-decoration:underline;text-decoration-color:#97b6aa;color:var(--green)}
+.sources{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px}
+.case .text-link{margin-top:20px}
+.case figure{background:#fff;padding:clamp(18px,2.4vw,30px);border:1px solid var(--line);border-radius:12px}
+.case figcaption{margin-top:18px;font-size:14px;line-height:1.6}
+.digits{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(16px,1.6vw,23px);line-height:1.6;text-align:right}
+.digits th{width:50%;font-size:14px;font-weight:500;padding-bottom:10px}
+.digits td{padding:3px 0;border-top:1px solid var(--line)}
+.digits b{background:#ffedb1;font-weight:550}
+.font-compare{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.font-compare strong{font-size:22px;color:var(--green)}
+@media(max-width:830px){.case{grid-template-columns:1fr;gap:25px}.case figure{padding:16px}}
+@media(max-width:460px){.digits th{font-size:11px}.digits td{font-size:14px}.case figure{padding:12px}.case figcaption{font-size:13px}}

@@ -2,6 +2,7 @@
 """不联网。用虚构学者的示例走完 check 和出报告，再单测几处容易认错的地方。"""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -84,14 +85,20 @@ class Demo(unittest.TestCase):
             env = {**os.environ, "XDG_CACHE_HOME": f"{t}/cache"}
             for lang in ("zh", "en"):
                 d = Path(t) / lang
-                for cmd in ([ROOT / "examples/batch-demo/make_demo.py", d, "--lang", lang], [SCRIPTS / "batch.py", "check", d]):
+                for cmd in ([ROOT / "tests/fixtures/batch/make_demo.py", d, "--lang", lang], [SCRIPTS / "batch.py", "check", d]):
                     subprocess.run([sys.executable, *map(str, cmd)], check=True, capture_output=True, env=env)
                 scan = json.loads((d / "scan.json").read_text(encoding="utf-8"))
                 self.assertEqual({x["id"]: x["type"] for p in scan["papers"] for x in p["leads"]},
                                  {"p02-1": "arxiv_overlap", "p03-1": "uniform_random", "p06-1": "constant_difference", "p07-1": "image_reuse", "p09-1": "p_value", "p13-1": "percent"})
                 self.assertEqual([(x["type"], sorted(x["papers"])) for x in scan["cross"]], [("image_reuse", ["p04", "p12"])])
-                (d / "review.json").write_text((ROOT / f"examples/batch-demo/review.{lang}.json").read_text(encoding="utf-8"), encoding="utf-8")
+                (d / "review.json").write_text((ROOT / f"tests/fixtures/batch/review.{lang}.json").read_text(encoding="utf-8"), encoding="utf-8")
                 r = json.loads(subprocess.run([sys.executable, str(SCRIPTS / "make_report.py"), str(d), "--lang", lang], check=True, capture_output=True, text=True).stdout)
+                # 在临时目录检查批量报告的导航，合成论文不发布到网站。
+                page = (d / "report.html").read_text(encoding="utf-8")
+                ids = set(re.findall(r'\bid="([^"]+)"', page))
+                links = set(re.findall(r'href="#([^"]+)"', page))
+                self.assertGreaterEqual(len(links), 26)
+                self.assertLessEqual(links, ids)
                 self.assertEqual((r["papers"], r["not_reviewed_total"], r["warnings"]), (24, 0, []))
 
 

@@ -40,7 +40,13 @@ class Repo(unittest.TestCase):
             meta = json.loads(re.search(r'type="application/ld\+json">(.*?)</script>', html, re.S)[1])
             self.assertEqual(meta["codeRepository"], "https://github.com/Get-AI-Team/paper-flaw-finder")
             self.assertIn(f'rel="canonical" href="{meta["url"]}"', html)
-            self.assertNotIn('id="cases"', html)
+            self.assertIn('id="cases"', html)
+            # 首页与报告分别核对，防止只保留报告链接却删掉论文和来源。
+            cases = ("nature", "cancer") if page == "site/index.html" else ("pnas", "psych")
+            self.assertEqual(tuple(re.findall(r'<article class="case" id="([^"]+)"', html)), cases)
+            for key in cases:
+                self.assertIn(f'href="demo/#{key}"', html)
+            self.assertNotRegex(html, r"虚构|fictional|XQ-17|正念训练|mindfulness")
             for link in re.findall(r'(?:src|srcset|href)="(?!https?:|#)([^"#]+)', html):
                 self.assertTrue((f.parent / link).exists(), f"{page} -> {link}")
             for path in re.findall(r"paper-flaw-finder/(?:blob|tree)/main/([^\"#]+)", html):

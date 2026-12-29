@@ -137,7 +137,7 @@ class Data(unittest.TestCase):
         self.assertNotIn("uniform_random", kinds(table(row=[str(i) for i in range(1, 601)])))
 
     def test_demo_table(self):
-        with open(ROOT / "examples/demo/table_s1.csv", encoding="utf-8") as f:
+        with open(ROOT / "tests/fixtures/single/table_s1.csv", encoding="utf-8") as f:
             self.assertEqual(sorted(kinds(list(csv.reader(f)))), ["constant_difference", "constant_ratio"])
 
 

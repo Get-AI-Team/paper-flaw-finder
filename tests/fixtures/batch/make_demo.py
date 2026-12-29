@@ -5,7 +5,7 @@
 # ///
 """生成一组公开论文的批量比对示例：人物、机构、论文、图片和数据全部虚构，由随机数生成。
 
-  uv run examples/batch-demo/make_demo.py 目录 [--lang zh|en]
+  uv run tests/fixtures/batch/make_demo.py 目录 [--lang zh|en]
   uv run skills/paper-flaw-finder/scripts/batch.py check 目录
   python3 skills/paper-flaw-finder/scripts/make_report.py 目录 [--lang zh|en]
 

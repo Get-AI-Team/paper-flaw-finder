@@ -62,7 +62,7 @@ uv run scripts/batch.py check 目录
 
 - 等级代号为 `critical` 重大矛盾、`important` 重要异常、`unclear` 有待核实、`error` 一般差错、`cleared` 已合理解释、`drop` 抽取误报。
 - 前两级必须写全 title、why、tried、open、impact 和 need。每项都要能回到原文位置。旧版按成因记录的等级需按影响重新复核，不要直接替换代号。
-- 用 `headline` 说明检查范围和优先复核项，例如“24 篇论文中，有一处统计结果需要重新核算”。在 `next` 给出具体步骤。
+- 用 `headline` 说明检查范围和优先复核项。在 `next` 给出具体步骤。
 - 未复核的项目留空不填，报告会将它们列为待复核。
 
 ```bash

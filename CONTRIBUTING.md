@@ -21,6 +21,6 @@ uv run --no-project --with numpy --with opencv-python-headless --with pypdfium2 
 
 改动检查逻辑时，两种测试都要有：该报的报出来，正常数据不报。
 
-改动 `SKILL.md` 或 `references/` 时，用[示例论文](examples/demo/paper.md)跑一遍，再对照[答案](examples/demo/answers.md)。不要让 agent 看到答案。示例图片和附表由 [make_demo.py](examples/demo/make_demo.py) 生成。
+单篇和批量检查的合成材料仅用于本地回归测试，保存在 `tests/fixtures`。发布网页时只使用[公开案例](examples/cases/README.md)中的论文和数据，逐一核对论文、来源、撤稿记录与复现步骤。不要提交个人检查报告。
 
-网站上的示例报告由 [batch-demo](examples/batch-demo/make_demo.py) 生成，人物和论文全部虚构。不要把真人的报告提交到仓库。改了网站标题之后，重跑 `assets/make_font.py`。
+改动网站标题或首屏图表后，重跑 `assets/make_font.py` 和 `assets/make_banner.py`，同步检查中英文页面、仓库横幅和分享图。
