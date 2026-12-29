@@ -426,7 +426,7 @@ def ks_uniform(v):
 
 
 def uniform_random(bs):
-    """一列数，或同一张表里相邻两列的差，和均匀分布的随机数没有区别。真实的量很少这样。"""
+    """筛出需结合采样设计核对分布的数列和相邻列之差。"""
     unit = 10 ** MAX_DEC
 
     def looks(v):
@@ -439,7 +439,7 @@ def uniform_random(bs):
 
     def say(where, got):
         n, lo, hi, d, p, bins = got
-        return found("uniform_random", where, f"n={n}，在 {lo:g} 到 {hi:g} 之间，和均匀分布的随机数没有区别（KS 检验 D={d:.3f}，p={p:.2f}）：没有集中的区间，到两端突然截断", n=n, range=[lo, hi], bins=bins, _rank=-1000.0)
+        return found("uniform_random", where, f"n={n}，在 {lo:g} 到 {hi:g} 之间，未检出与均匀分布的显著差异（KS 检验 D={d:.3f}，p={p:.2f}），请核对抽样方式", n=n, range=[lo, hi], bins=bins)
     flat = set()
     for b in bs:
         if not is_index(b) and (got := looks(b.v)):

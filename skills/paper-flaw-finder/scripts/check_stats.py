@@ -17,7 +17,7 @@
 
 输出 JSON。status 只有三种：
   consistent    对得上（不等于数据是真的）
-  inconsistent  对不上（不等于伪造，见 honest_errors）
+  inconsistent  对不上（先核对检验前提，见 honest_errors）
   not_testable  这个检查在这里没有分辨力
 honest_errors 是“单一失误即可解释”的候选；chance 是随便一个数字也能碰巧符合该解释的概率，
 chance 越高，这个解释越没有说服力。没给 chance 的，看它能不能同时让几个数都对上。

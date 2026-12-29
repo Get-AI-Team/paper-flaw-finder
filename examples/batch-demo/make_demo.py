@@ -3,11 +3,11 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "opencv-python-headless"]
 # ///
-"""合成“查一个人”的示例：人物、机构、论文、图片和数据全部虚构，由随机数生成。
+"""生成一组公开论文的批量比对示例：人物、机构、论文、图片和数据全部虚构，由随机数生成。
 
   uv run examples/batch-demo/make_demo.py 目录 [--lang zh|en]
-  uv run skills/paper-lie-detector/scripts/batch.py check 目录
-  python3 skills/paper-lie-detector/scripts/make_report.py 目录 [--lang zh|en]
+  uv run skills/paper-flaw-finder/scripts/batch.py check 目录
+  python3 skills/paper-flaw-finder/scripts/make_report.py 目录 [--lang zh|en]
 
 这里只造 fetch 本该下载的东西；检查和出报告走的是真实流程。review.json 是对照线索写好的复核结果。
 """
@@ -85,7 +85,7 @@ def main():
                 y = np.round(x - 3.10, 2)
                 y[[6, 17]] = np.round(rng.normal(15, 2, 2), 2)
                 rows = [[k + 1, f"{u:.2f}", f"{v:.2f}"] for k, (u, v) in enumerate(zip(x, y))]
-            elif plant == "uniform":  # 每日步数：真实的人会集中在几千步，这里是均匀随机数
+            elif plant == "uniform":  # 用均匀抽样测试分布提示，不预设成因
                 rows = [[k + 1, int(v), int(w)] for k, (v, w) in enumerate(zip(rng.uniform(0, 20000, 640), rng.normal(63, 9, 640)))]
             elif p.get("data"):
                 rows = [[k + 1, f"{v:.1f}", f"{w:.1f}"] for k, (v, w) in enumerate(zip(rng.normal(42, 7, 60), rng.normal(39, 7, 60)))]

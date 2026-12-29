@@ -35,7 +35,7 @@ class Repo(unittest.TestCase):
             html = f.read_text(encoding="utf-8")
             for link in re.findall(r'(?:src|srcset|href)="(?!https?:|#)([^"#]+)', html):
                 self.assertTrue((f.parent / link).exists(), f"{page} -> {link}")
-            for path in re.findall(r"paper-lie-detector/(?:blob|tree)/main/([^\"#]+)", html):
+            for path in re.findall(r"paper-flaw-finder/(?:blob|tree)/main/([^\"#]+)", html):
                 self.assertTrue((ROOT / path).exists(), f"{page} -> {path}")
             for anchor in re.findall(r'href="#([^"]+)"', html):
                 self.assertIn(f'id="{anchor}"', html)

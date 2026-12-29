@@ -17,7 +17,7 @@ except ImportError:
     raise unittest.SkipTest("需要 numpy、opencv-python-headless 和 pypdfium2")
 
 ROOT = Path(__file__).parents[1]
-SCRIPTS = ROOT / "skills/paper-lie-detector/scripts"
+SCRIPTS = ROOT / "skills/paper-flaw-finder/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import batch as b  # noqa: E402
 
@@ -78,7 +78,7 @@ class Demo(unittest.TestCase):
     def test_whole_run(self):
         """埋了什么就查出什么，不多也不少；两种语言的报告都能生成。"""
         with tempfile.TemporaryDirectory() as t:
-            cache = Path(t) / "cache/paper-lie-detector"
+            cache = Path(t) / "cache/paper-flaw-finder"
             cache.mkdir(parents=True)
             (cache / "retraction_watch.csv").write_text("OriginalPaperDOI,RetractionNature,RetractionDate,Reason\n", encoding="utf-8")
             env = {**os.environ, "XDG_CACHE_HOME": f"{t}/cache"}

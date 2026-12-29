@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "opencv-python-headless", "pypdfium2", "openpyxl", "xlrd"]
 # ///
-"""批量查一个人或一个机构的公开论文：找论文、下载全文、逐篇检查，再跨论文比对。
+"""按作者或机构检索公开论文，下载全文并进行单篇检查和跨论文比对。
 
   uv run batch.py who "姓名" [--org "机构"]     列出候选人，先确认是哪一位
   uv run batch.py who --org "机构"              列出候选机构
@@ -56,10 +56,10 @@ IMG = (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".gif")
 DATA = (".xlsx", ".xlsm", ".xls", ".csv", ".tsv")
 NOT_PAPER = re.compile(r"^\W*(correction|corrigendum|erratum|retraction|withdrawal|expression of concern|author correction|publisher correction|editorial note)\b(?!.*\bof the\b.*\bstudy\b)", re.I)
 MIN_TEXTURE = 0.7
-FABRICATED = {"uniform_random", "constant_difference", "constant_ratio", "same_decimals", "repeated_run", "duplicate_rows"}  # 指向数据伪造的线索，最先复核
+DATA_PATTERNS = {"uniform_random", "constant_difference", "constant_ratio", "same_decimals", "repeated_run", "duplicate_rows"}  # 标记需要结合采集方式复核的数值模式
 WORKERS = max(1, min(6, (os.cpu_count() or 2) - 2))
 
-# 翻译软件洗稿留下的怪词（正常说法），出自 Cabanac 等人整理的 tortured phrases
+# 需要核对的异常术语（正常说法），出自 Cabanac 等人整理的 tortured phrases
 TORTURED = {
     "counterfeit consciousness": "artificial intelligence", "profound learning model": "deep learning model", "irregular timberland": "random forest",
     "irregular woodland": "random forest", "bosom peril": "breast cancer", "bosom malignancy": "breast cancer", "bosom disease": "breast cancer",
@@ -292,7 +292,7 @@ def orcid_works(oid):
 @lru_cache(maxsize=1)
 def retraction_watch():
     """整库约 70 MB，缓存一周。返回记录列表。"""
-    f = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "paper-lie-detector" / "retraction_watch.csv"
+    f = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "paper-flaw-finder" / "retraction_watch.csv"
     if not f.exists() or time.time() - f.stat().st_mtime > 7 * 86400:
         log("下载 Retraction Watch 撤稿库（约 70 MB，一周内不用再下）…")
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -546,7 +546,7 @@ def add_pmcids(papers):
     for i in range(0, len(need), 150):
         part = list(need)[i:i + 150]
         try:
-            d = fetch("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?" + urllib.parse.urlencode({"ids": ",".join(part), "idtype": "doi", "format": "json", "tool": "paper-lie-detector"})) or {}
+            d = fetch("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?" + urllib.parse.urlencode({"ids": ",".join(part), "idtype": "doi", "format": "json", "tool": "paper-flaw-finder"})) or {}
         except (OSError, ValueError) as e:
             log(f"编号转换没成功：{e}")
             return
@@ -911,7 +911,7 @@ def data_leads(files):
             got = [data_leads([f]) for f in files]
             return [x for g, _ in got for x in g], [n for _, g in got for n in g]
         return [], [f"{files[0].name} 读不出来"]
-    return [{"kind": "data", "strong": f["type"] in FABRICATED, **f} for f in d["findings"]], []
+    return [{"kind": "data", "strong": f["type"] in DATA_PATTERNS, **f} for f in d["findings"]], []
 
 
 def check_paper(p, folder, retracted):
@@ -1218,7 +1218,7 @@ def cmd_check(a):
         c["id"] = f"x{i}"
     for p in papers:
         found = sorted(inside[p["id"]], key=lambda r: (not r["strong"], -r["size"]))[:15] + leads[p["id"]]
-        found.sort(key=lambda r: (r["type"] not in FABRICATED, not r.get("strong")))  # 数据伪造的线索在最前
+        found.sort(key=lambda r: not r.get("strong"))  # 匹配强度仅供复核，影响程度由原文决定
         for i, r in enumerate(found, 1):
             r["id"] = f"{p['id']}-{i}"
         p["leads"] = found

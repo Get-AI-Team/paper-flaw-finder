@@ -5,7 +5,7 @@
 读之前请注意：
 
 - 官方结论早已公布，**这不是盲测**。
-- 🔴 疑似伪造，是本工具对数据特征的定级。“学术不端”是学校的认定，不是本工具的。
+- 通报与数值复核分开记录。以下仅复现数据表中的关系，不对整篇论文定级。
 - 只写图和数，不写人。
 
 下面的命令都在本仓库根目录运行，需要 [uv](https://docs.astral.sh/uv/)。
@@ -28,7 +28,7 @@ mkdir -p /tmp/case1
 base=https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08248-5/MediaObjects
 curl -L "$base/41586_2024_8248_MOESM7_ESM.xlsx" -o /tmp/case1/fig4.xlsx
 curl -L "$base/41586_2024_8248_MOESM13_ESM.xlsx" -o /tmp/case1/edfig6.xlsx
-uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case1/*.xlsx
+uv run --with openpyxl skills/paper-flaw-finder/scripts/check_data.py /tmp/case1/*.xlsx
 ```
 
 **找到了什么**
@@ -43,7 +43,7 @@ uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case
 
 我们还把 12 个数据文件一起查过（另有 2 个很大的没查），得到 48 条结果，其中整列 35 行只差一个常数的有 6 对。其余结果没有逐条核实，里面可能有正常情形，这里不作判断。
 
-**定级：🔴 疑似伪造**
+**需要核对的记录**
 
 - **矛盾**：两组数据标的是不同的细胞、不同的处理。
 - **试过的失误解释**
@@ -73,7 +73,7 @@ uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case
 mkdir -p /tmp/case2
 base=https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-023-00715-8/MediaObjects
 curl -L "$base/43018_2023_715_MOESM10_ESM.xlsx" -o /tmp/case2/fig5.xlsx
-uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case2/fig5.xlsx
+uv run --with openpyxl skills/paper-flaw-finder/scripts/check_data.py /tmp/case2/fig5.xlsx
 ```
 
 **找到了什么**
@@ -93,7 +93,7 @@ uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case
 
 唯一的例外是第 6 行，而那里恰好是个整数 30。
 
-**定级：🔴 疑似伪造**
+**需要核对的记录**
 
 - **矛盾**：两列是两种处理下的类器官，记录的是每个类器官中 EthD-1 染色面积的百分比，本该各测各的。
 - **试过的失误解释**

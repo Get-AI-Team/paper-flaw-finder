@@ -1,9 +1,9 @@
 {
-  "name": "paper-lie-detector",
-  "version": "0.2.0",
-  "description": "输入学者或机构的名字，批量检查其公开论文的数据、图片和参考文献，跨论文比对，生成 HTML 报告；也能查单篇。Check the open papers of a researcher or institution, or a single paper, for signs of research misconduct.",
+  "name": "paper-flaw-finder",
+  "version": "0.3.0",
+  "description": "论文查漏，核对统计结果、图表、原始数据和参考文献，说明每处问题的依据、影响与复核方法。Check a paper or compare papers for inconsistencies in statistics, figures, data and references.",
   "author": { "name": "Get Run", "url": "https://get-apikey.com/" },
-  "homepage": "https://get-ai-team.github.io/paper-lie-detector/",
+  "homepage": "https://get-ai-team.github.io/paper-flaw-finder/",
   "license": "MIT",
-  "keywords": ["research-integrity", "academic-fraud", "GRIM", "image-forensics", "retraction"]
+  "keywords": ["peer-review", "manuscript-check", "statistics", "GRIM", "image-reuse", "references"]
 }

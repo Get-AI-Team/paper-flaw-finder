@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parents[1] / "skills/paper-lie-detector/scripts"))
+sys.path.insert(0, str(Path(__file__).parents[1] / "skills/paper-flaw-finder/scripts"))
 import check_stats as c  # noqa: E402
 
 

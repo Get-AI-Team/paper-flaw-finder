@@ -28,7 +28,7 @@ import urllib.parse
 import urllib.request
 from difflib import SequenceMatcher
 
-UA = "paper-lie-detector/0.1"
+UA = "paper-flaw-finder/0.3"
 BAD = {"retraction", "withdrawal", "removal", "partial_retraction"}
 
 

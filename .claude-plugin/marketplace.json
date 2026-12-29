@@ -4,9 +4,9 @@
   "owner": { "name": "Get Run", "url": "https://get-apikey.com/" },
   "plugins": [
     {
-      "name": "paper-lie-detector",
+      "name": "paper-flaw-finder",
       "source": "./",
-      "description": "论文测谎仪：输入学者或机构的名字，批量检查其公开论文，跨论文比对，生成 HTML 报告；也能查单篇。"
+      "description": "论文查漏，适用于投稿前自查、辅助审稿和跨论文比对，逐项列出依据与复核建议。"
     }
   ]
 }

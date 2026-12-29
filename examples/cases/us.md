@@ -5,7 +5,7 @@ Both papers were retracted, and the data behind them are public.
 Before you read on:
 
 - The outcomes were already known, so **this is not a blind test**.
-- 🔴 suspected fabrication and 🟠 suspected falsification are this tool's levels. They describe the data and are not a finding of misconduct. Where one exists, it was made by the institution, and we link to it.
+- Published notices and the observations reproduced here are listed separately. These checks do not grade the papers as a whole.
 - Data Colada found these problems first. We checked whether this skill finds them too.
 - We describe data, not people.
 
@@ -13,7 +13,7 @@ Run the commands from the root of this repository. You need [uv](https://docs.as
 
 ## Case 1
 
-### A study of honesty, with mileage no real drivers would produce
+### Distribution of reported mileage in Study 3
 
 **Paper**: [Signing at the beginning makes ethics salient and decreases dishonest self-reports in comparison to signing at the end](https://doi.org/10.1073/pnas.1209746109), *PNAS*, 2012. This case is about Study 3, a field experiment with 13,488 customers of a car insurer.
 
@@ -27,7 +27,7 @@ Run the commands from the root of this repository. You need [uv](https://docs.as
 
 ```bash
 curl -L https://osf.io/download/wph5v/ -o /tmp/driving.xls
-uv run --with xlrd skills/paper-lie-detector/scripts/check_data.py /tmp/driving.xls
+uv run --with xlrd skills/paper-flaw-finder/scripts/check_data.py /tmp/driving.xls
 uv run --with xlrd examples/cases/mileage.py /tmp/driving.xls
 ```
 
@@ -47,7 +47,7 @@ The second command shows the distribution in detail:
 - **They stop at 50,000.** The highest value is 49,997.
 - **Only one font has round numbers.** 1,275 of the Calibri readings are multiples of 1,000, against 5 in Cambria.
 
-**Level: 🔴 suspected fabrication**
+**What to check**
 
 - **The conflict**: the paper presents these as odometer readings reported by customers.
 - **Errors we tested**
@@ -73,7 +73,7 @@ The second command shows the distribution in detail:
 
 ```bash
 curl -L "https://datacolada.org/appendix/111/data%20DAC%20Study_4%20PS.sav.csv" -o /tmp/study4.csv
-python3 skills/paper-lie-detector/scripts/check_data.py /tmp/study4.csv
+python3 skills/paper-flaw-finder/scripts/check_data.py /tmp/study4.csv
 ```
 
 **What it found**
@@ -86,7 +86,7 @@ python3 skills/paper-lie-detector/scripts/check_data.py /tmp/study4.csv
 
 The script also reports `repeated_run` between `timeUses_1` and `timeUses_2`. That is harmless: they look like the times of the first and last click on a page, which are the same for anyone who clicked once.
 
-**Level: 🟠 suspected falsification**
+**What to check**
 
 - **The conflict**: the paper treats these as the scores participants earned.
 - **Errors we tested**
