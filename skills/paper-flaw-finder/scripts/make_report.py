@@ -161,6 +161,11 @@ JS = """
 const nav=$('nav'),show=()=>{let id=decodeURIComponent(location.hash.slice(1))||'overview',e=d.getElementById(id),s=e&&e.closest('main>section')||$('#overview');
 A('main>section').forEach(x=>x.classList.toggle('on',x===s));A('nav a').forEach(a=>{const on=a.hash==='#'+s.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&a.closest('ol'))a.scrollIntoView({block:'nearest'})});
 nav.classList.remove('open');requestAnimationFrame(()=>e&&e!==s?e.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'}))};
+// 再次点选当前论文不会触发 hashchange，仍要收起移动端目录。
+nav.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(link && link.hash===location.hash) nav.classList.remove('open');
+});
 addEventListener('hashchange',show);show();
 let only=false;const f=$('#q'),run=()=>{const q=f.value.trim().toLowerCase();A('nav ol li').forEach(l=>{l.hidden=(only&&!l.dataset.f)||!l.textContent.toLowerCase().includes(q)})};f.oninput=run;
 A('.chips button').forEach((b,i)=>b.onclick=()=>{only=!!i;A('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()});
