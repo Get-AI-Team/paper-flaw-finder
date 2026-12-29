@@ -3,193 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>输入一个名字，一键排查学术不端｜论文测谎仪</title>
-<meta name="description" content="论文测谎仪：输入学者或机构的名字，自动从 arXiv、PMC 等处找出公开论文，批量检查数据、图片和参考文献，跨论文比对，生成可逐篇查看的报告。开源，支持 Claude Code、Codex、Cursor 和 Get Run。">
-<link rel="canonical" href="https://get-ai-team.github.io/paper-lie-detector/">
-<link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-lie-detector/">
-<link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-lie-detector/en/">
-<link rel="alternate" hreflang="x-default" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<title>论文查漏｜一个 Skill，找出论文里的漏洞</title>
+<meta name="description" content="论文查漏是一款开源 Skill，帮你核对统计结果、图片、原始数据和参考文献。逐条定位原文，说明对结论的影响并给出复核建议，支持投稿自查、审稿和跨论文比对。">
+<link rel="canonical" href="https://get-ai-team.github.io/paper-flaw-finder/">
+<link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-flaw-finder/">
+<link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-flaw-finder/en/">
+<link rel="alternate" hreflang="x-default" href="https://get-ai-team.github.io/paper-flaw-finder/en/">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fafaf5">
 <meta property="og:type" content="website">
-<meta property="og:title" content="输入一个名字，一键排查学术不端｜论文测谎仪">
-<meta property="og:description" content="自动找出一位学者或一个机构的公开论文，批量检查，跨论文比对，生成一份可逐篇查看的报告。">
-<meta property="og:url" content="https://get-ai-team.github.io/paper-lie-detector/">
-<meta property="og:image" content="https://get-ai-team.github.io/paper-lie-detector/img/og.png">
+<meta property="og:title" content="论文查漏｜一个 Skill，找出论文里的漏洞">
+<meta property="og:description" content="论文查漏是一款开源 Skill，帮你核对统计结果、图片、原始数据和参考文献。逐条定位原文，说明对结论的影响并给出复核建议，支持投稿自查、审稿和跨论文比对。">
+<meta property="og:url" content="https://get-ai-team.github.io/paper-flaw-finder/">
+<meta property="og:image" content="https://get-ai-team.github.io/paper-flaw-finder/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/heading.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"论文测谎仪","alternateName":"Paper Lie Detector","description":"论文测谎仪：输入学者或机构的名字，自动从 arXiv、PMC 等处找出公开论文，批量检查数据、图片和参考文献，跨论文比对，生成可逐篇查看的报告。开源，支持 Claude Code、Codex、Cursor 和 Get Run。","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"论文查漏","alternateName":"Paper Flaw Finder","description":"论文查漏是一款开源 Skill，帮你核对统计结果、图片、原始数据和参考文献。逐条定位原文，说明对结论的影响并给出复核建议，支持投稿自查、审稿和跨论文比对。","url":"https://get-ai-team.github.io/paper-flaw-finder/","codeRepository":"https://github.com/Get-AI-Team/paper-flaw-finder","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
 </script>
 </head>
 <body>
-<header class="band"><div class="in">
-  <a class="mark" href="./">论文测谎仪</a>
-  <a class="opt" href="#report">报告</a>
-  <a class="opt" href="#cases">案例</a>
-  <a class="opt" href="#levels">定级</a>
-  <a href="https://github.com/Get-AI-Team/paper-lie-detector">GitHub</a>
-  <a href="en/" lang="en" hreflang="en">English</a>
-</div></header>
-
+<header><nav class="wrap" aria-label="主导航">
+  <a class="mark" href="./"><img src="img/icon.svg" width="36" height="36" alt="">论文查漏</a>
+  <a class="opt" href="#checks">检查范围</a>
+  <a class="opt" href="#report">示例报告</a>
+  <a class="opt" href="#install">安装</a>
+  <a class="external" href="https://github.com/Get-AI-Team/paper-flaw-finder">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a class="language" href="en/" lang="en" hreflang="en">English</a>
+</nav></header>
 <main>
-<div class="hero">
-  <div class="band"><div class="in">
-    <h1>输入一个名字，<br>一键排查学术不端</h1>
-    <p class="say">学者或机构都可以。它会自动找出公开论文，逐篇检查数据、图片和参考文献，再把不同论文放在一起比对，最后交给你一份可以逐篇查看的报告。</p>
-    <div class="go">
-      <button class="copy" type="button">复制安装 prompt</button>
-      <a class="line" href="demo/">看示例报告</a>
-      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero"><img src="img/get-run.svg" width="30" height="30" alt="">Get Run 支持的项目</a>
-      <p class="hint">粘贴给 Claude Code、Codex、Cursor 或 Get Run，它会自己装好。</p>
+  <div class="hero wrap">
+    <div class="intro">
+      <a class="sponsor" href="https://get-apikey.com/?utm_source=paper-flaw-finder&amp;utm_medium=site&amp;utm_content=hero"><img src="img/get-run.svg" width="25" height="25" alt="">Get Run 开源项目</a>
+      <h1>一个 Skill，<br>找出论文里的<em>漏洞</em></h1>
+      <p class="lead">核对统计结果、图片、原始数据和参考文献。定位原文，说明对结论的影响，给出复核建议。支持单篇检查和跨论文比对。</p>
+      <div class="actions"><button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><span>复制安装指令</span></button><a class="secondary" href="demo/">查看示例报告 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <p class="hint">粘贴给 Claude Code、Codex、Cursor 或 Get&nbsp;Run。</p>
     </div>
-  </div></div>
-  <svg id="scan" data-kind="scan" role="img" aria-label="示意图：一排方格代表一位学者的论文，扫描线经过时，指针在有问题的论文处跳动，标出疑似伪造、疑似篡改和存疑"></svg>
-  <p class="cap band"><span class="in">示意图，每一格是一篇论文。</span></p>
-</div>
+    <figure class="preview">
+      <div class="sheet">
+        <div class="folio"><span>论文节选　/　复核示意</span><span>09 / 24</span></div>
+        <h2>短期正念训练与焦虑评分</h2>
+        <p>训练组的焦虑评分下降更多。</p>
+        <div class="equation"><i>t</i>(46) = 1.78,  <mark><i>p</i> = .038</mark></div>
+        <svg class="plot" viewBox="0 0 330 122" aria-hidden="true">
+          <path d="M10 25H320M10 50H320M10 75H320M165 10V99" stroke="#cbd8d3" stroke-dasharray="3 4"/>
+          <path d="M10.2,98.7 11.2,98.7 12.2,98.7 13.1,98.7 14.1,98.7 15.1,98.6 16.1,98.6 17.0,98.6 18.0,98.6 19.0,98.5 20.0,98.5 21.0,98.5 21.9,98.4 22.9,98.4 23.9,98.4 24.9,98.3 25.9,98.3 26.8,98.2 27.8,98.2 28.8,98.1 29.8,98.1 30.7,98.0 31.7,98.0 32.7,97.9 33.7,97.8 34.7,97.8 35.6,97.7 36.6,97.6 37.6,97.5 38.6,97.4 39.5,97.4 40.5,97.3 41.5,97.2 42.5,97.0 43.5,96.9 44.4,96.8 45.4,96.7 46.4,96.6 47.4,96.4 48.4,96.3 49.3,96.1 50.3,96.0 51.3,95.8 52.3,95.6 53.2,95.4 54.2,95.3 55.2,95.1 56.2,94.8 57.2,94.6 58.1,94.4 59.1,94.2 60.1,93.9 61.1,93.6 62.0,93.4 63.0,93.1 64.0,92.8 65.0,92.5 66.0,92.2 66.9,91.8 67.9,91.5 68.9,91.1 69.9,90.7 70.9,90.3 71.8,89.9 72.8,89.5 73.8,89.1 74.8,88.6 75.7,88.1 76.7,87.7 77.7,87.2 78.7,86.6 79.7,86.1 80.6,85.5 81.6,85.0 82.6,84.4 83.6,83.8 84.5,83.1 85.5,82.5 86.5,81.8 87.5,81.1 88.5,80.4V99H10Z M241.5,80.4 242.5,81.1 243.5,81.8 244.5,82.5 245.5,83.1 246.4,83.8 247.4,84.4 248.4,85.0 249.4,85.5 250.3,86.1 251.3,86.6 252.3,87.2 253.3,87.7 254.3,88.1 255.2,88.6 256.2,89.1 257.2,89.5 258.2,89.9 259.1,90.3 260.1,90.7 261.1,91.1 262.1,91.5 263.1,91.8 264.0,92.2 265.0,92.5 266.0,92.8 267.0,93.1 268.0,93.4 268.9,93.6 269.9,93.9 270.9,94.2 271.9,94.4 272.8,94.6 273.8,94.8 274.8,95.1 275.8,95.3 276.8,95.4 277.7,95.6 278.7,95.8 279.7,96.0 280.7,96.1 281.6,96.3 282.6,96.4 283.6,96.6 284.6,96.7 285.6,96.8 286.5,96.9 287.5,97.0 288.5,97.2 289.5,97.3 290.5,97.4 291.4,97.4 292.4,97.5 293.4,97.6 294.4,97.7 295.3,97.8 296.3,97.8 297.3,97.9 298.3,98.0 299.3,98.0 300.2,98.1 301.2,98.1 302.2,98.2 303.2,98.2 304.1,98.3 305.1,98.3 306.1,98.4 307.1,98.4 308.1,98.4 309.0,98.5 310.0,98.5 311.0,98.5 312.0,98.6 313.0,98.6 313.9,98.6 314.9,98.6 315.9,98.7 316.9,98.7 317.8,98.7 318.8,98.7 319.8,98.7V99H241.54Z" fill="#f1c35b"/>
+          <path d="M10.2,98.7 14.1,98.7 17.9,98.6 21.8,98.4 25.7,98.3 29.6,98.1 33.4,97.9 37.3,97.6 41.2,97.2 45.0,96.7 48.9,96.2 52.8,95.5 56.6,94.7 60.5,93.8 64.4,92.7 68.2,91.3 72.1,89.8 76.0,88.0 79.9,86.0 83.7,83.6 87.6,81.0 91.5,78.1 95.3,74.8 99.2,71.3 103.1,67.4 106.9,63.3 110.8,58.9 114.7,54.3 118.6,49.6 122.4,44.8 126.3,39.9 130.2,35.2 134.0,30.6 137.9,26.3 141.8,22.3 145.6,18.7 149.5,15.7 153.4,13.3 157.3,11.5 161.1,10.4 165.0,10.0 168.9,10.4 172.7,11.5 176.6,13.3 180.5,15.7 184.3,18.7 188.2,22.3 192.1,26.3 196.0,30.6 199.8,35.2 203.7,39.9 207.6,44.8 211.4,49.6 215.3,54.3 219.2,58.9 223.1,63.3 226.9,67.4 230.8,71.3 234.7,74.8 238.5,78.1 242.4,81.0 246.3,83.6 250.1,86.0 254.0,88.0 257.9,89.8 261.8,91.3 265.6,92.7 269.5,93.8 273.4,94.7 277.2,95.5 281.1,96.2 285.0,96.7 288.8,97.2 292.7,97.6 296.6,97.9 300.4,98.1 304.3,98.3 308.2,98.4 312.1,98.6 315.9,98.7 319.8,98.7" fill="none" stroke="#196754" stroke-width="2.2"/>
+          <path d="M6 99H324" stroke="#80958c"/>
+          <path d="M88.46 99V57m153.08 42V57" stroke="#a06d09" stroke-dasharray="4 3"/>
+          <g text-anchor="middle" fill="#42554f" font-size="13"><text x="88.46" y="116">−1.78</text><text x="165" y="116">0</text><text x="241.54" y="116">1.78</text></g>
+        </svg>
+        <p class="caption">双侧 t 检验　·　自由度 46</p>
+      </div>
+      <figcaption>
+        <a class="annotation" href="demo/#p09-1">
+          <span class="note-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16 16 5l3 3L8 19l-5 1zM14 7l3 3M13 20h8"/></svg>统计复核<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <strong>重算后，<i>p</i> ≈ .082</strong>
+          <span>高于 .05，需复核显著性结论。</span>
+        </a>
+      </figcaption>
+    </figure>
+  </div>
 
-<section id="report" class="band soft"><div class="in">
-  <h2>一份报告，先总后分</h2>
-  <p class="lead">先看整体结论，再从左侧导航点开每一篇。每条发现都写明位置、与原文的矛盾、已排除的差错，以及核实需要什么材料。</p>
-  <a class="shot" href="demo/"><img src="img/report.zh.webp" width="2176" height="1616" alt="示例报告的概览页：左侧是论文导航，右侧是结论、各等级的篇数和按年份排列的论文方格"></a>
-  <p class="cap"><a href="demo/">打开示例报告</a>。其中的人物、机构、论文和数据全部虚构。</p>
-</div></section>
+  <section id="checks">
+    <div class="wrap">
+      <h2 class="sr">检查范围</h2>
+      <ul class="checks">
+    <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 5v30h31M10 27l7-12 8 5 10-14"/><circle cx="17" cy="15" r="2.3"/><circle cx="25" cy="20" r="2.3"/><circle cx="35" cy="6" r="2.3"/></svg><h3>统计结果</h3><p>重算 p 值，核对样本量、百分比和置信区间能否同时成立。</p></li>
+    <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="29" height="25" rx="3"/><path d="m5 25 8-8 8 8 12-12M11 35h24a2 2 0 0 0 2-2V13"/><circle cx="23" cy="13" r="2.5"/></svg><h3>图片与图注</h3><p>比对重复、翻转或裁切的图片，核对图注是否说明共用对照。</p></li>
+    <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="3"/><path d="M4 15h32M4 24h32M15 15v19M25 15v19"/><path d="M16 16h8v7h-8z" class="gold"/></svg><h3>原始数据</h3><p>找出重复行、固定差值等现象，结合实验设计核实数据关系。</p></li>
+    <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8c6-2 11-1 15 2v25c-4-3-9-4-15-2zM35 8c-6-2-11-1-15 2v25c4-3 9-4 15-2zM10 14l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></svg><h3>参考文献</h3><p>核对题名、DOI 和撤稿记录，回到关键文献确认引用是否恰当。</p></li>
+      </ul>
+    </div>
+  </section>
 
-<section id="steps" class="band"><div class="in">
-  <h2>从一个名字，到每一篇论文</h2>
-  <ol class="steps">
-    <li><h3>找出公开论文</h3><p>检索 arXiv、PMC、Europe PMC、ORCID 和 OpenAlex，下载开放的全文、原图和数据表。先确认身份，再开始检查，避免混入同名的人。</p></li>
-    <li><h3>逐篇检查</h3><p>数据有没有随机生成或复制的痕迹，图片有没有重复使用，统计结果能不能重算出来，参考文献是否存在、是否撤稿。</p></li>
-    <li><h3>跨论文比对</h3><p>同一张照片换了标签用在另一篇论文里，两项研究的表格里出现同一段数字。只看一篇时，这些都发现不了。</p></li>
-    <li><h3>复核并定级</h3><p>程序给出的只是线索。agent 回到原文逐条复核，剔除误报，再写进报告。撤稿和更正直接引用 Retraction Watch 的 7 万多条记录。</p></li>
-  </ol>
-  <p class="after">手里只有一篇论文，也可以直接交给它查：投稿前自查、审稿，或者核对一张图、一个 p 值。</p>
-</div></section>
-
-<section id="cases" class="band soft"><div class="in">
-  <h2>数据伪造，列为最高级别的怀疑</h2>
-  <p class="lead">独立的测量之间，不会有整齐的关系。下面两个案例都有学校通报和期刊撤稿，原始数据也都公开。我们用这个 skill 重新跑了一遍，你也可以<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">自己重跑</a>。结论早已公布，所以这里看的是它能找到什么，不是盲测成绩。</p>
-
-  <article class="case">
+  <section id="report" class="wrap split">
     <div>
-      <h3>两个不同的实验，35&nbsp;个数，个个恰好差&nbsp;5</h3>
-      <p>一组来自图 4c，一组来自扩展数据图 6m，细胞不同，处理也不同。把前一组的每个数加上 5，就是后一组。</p>
-      <p>我们查了 12 个数据文件，像这样整列只差一个常数的，一共有 6 对。</p>
-      <dl>
-        <div><dt>论文</dt><dd><a href="https://www.nature.com/articles/s41586-024-08248-5">Human HDAC6 senses valine abundancy to regulate DNA damage</a>，Nature，2025</dd></div>
-        <div><dt>官方结论</dt><dd><a href="https://finance.sina.com.cn/roll/2026-05-06/doc-inhwyiyc8989642.shtml">同济大学通报</a>：10 张图表的细胞数没有“进行客观计数，存在学术不端行为”；另有 3 张图片重复，“存在误用情况”。<a href="https://www.nature.com/articles/s41586-026-10942-5">Nature 于 2026 年 7 月撤稿</a>，有 5 位作者不同意。</dd></div>
-        <div><dt>工具定级</dt><dd>疑似伪造。选错一列只会得到相同的数，不会整列多出 5。</dd></div>
-      </dl>
-      <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/china.md">看完整过程</a>
+      <span class="eyebrow">示例报告</span>
+      <h2>每处问题，<br>都能回到原文</h2>
+      <p>先看哪些结论需要复核，再点开原文位置、复算过程和修改建议。报告会区分尚未核实的线索和已经解释清楚的情况。</p>
+      <a class="text-link" href="demo/">打开完整报告 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="text-link" href="demo/#scope">查看五级复核标准 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
     <figure>
-      <svg data-kind="parallel" height="400" role="img" aria-label="两组各 35 个数的折线，形状完全相同，每一点都相差 5"></svg>
-      <figcaption>γH2AX 染色的定量结果。下：图 4c，shNC，24 小时。上：扩展数据图 6m，KI#5，0.4 mM 缬氨酸。数据取自论文随附的 Source Data。</figcaption>
+      <a class="shot" href="demo/"><img loading="lazy" src="img/report.zh.webp" width="2081" height="1488" alt="批量检查报告，左侧导航按论文查找，右侧列出复核建议与覆盖范围"></a>
+      <figcaption>示例使用 24 篇虚构论文，人物、机构和数据均为虚构。</figcaption>
     </figure>
-  </article>
+  </section>
 
-  <article class="case">
-    <div>
-      <h3>两组独立的测量，小数点后八位都一样</h3>
-      <p>这两列是两种处理下的类器官，本该各测各的。8 行里有 7 行，小数部分一位不差，只有整数部分换了。</p>
-      <dl>
-        <div><dt>论文</dt><dd><a href="https://www.nature.com/articles/s43018-023-00715-8">Targeted activation of ferroptosis in colorectal cancer via LGR4 targeting overcomes acquired drug resistance</a>，Nature Cancer，2024</dd></div>
-        <div><dt>官方结论</dt><dd><a href="https://www.news.cn/politics/20260530/4f8721fb49ec484993d06c390032d971/c.html">南开大学通报</a>：11 张图表的部分数据“由估算完成”，2 张重复使用数据，1 张粘贴错误，“存在学术不端行为”。<a href="https://www.nature.com/articles/s43018-026-01224-0">Nature Cancer 于 2026 年 7 月撤稿</a>。作者承认改动过数据，包括套用数据模板；有 16 位作者不同意撤稿。</dd></div>
-        <div><dt>工具定级</dt><dd>疑似伪造。若是复制错误，整数部分也会一起被复制过来。</dd></div>
-      </dl>
-      <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/china.md#案例二">看完整过程</a>
+  <section id="install">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">使用场景</span>
+        <h2>从一处疑问到一组论文</h2>
+        <ul class="scenarios">
+        <li><h3>投稿前自查</h3><p>“核对摘要和表格里的数字，列出投稿前需要改的地方。”</p></li>
+        <li><h3>辅助审稿</h3><p>“这篇论文的主要结论有哪些证据支持？哪些地方需要补材料？”</p></li>
+        <li><h3>文献调研</h3><p>“比对这个课题组近五年的公开论文，找出重复使用的图表和数据。”</p></li>
+        </ul>
+      </div>
+      <div class="install-box">
+        <h2>安装论文查漏</h2>
+        <p>将这段指令发给支持 Skill 的 AI 助手。</p>
+        <div class="prompt" id="prompt">帮我安装「论文查漏」Skill。将 https://github.com/Get-AI-Team/paper-flaw-finder 里的 skills/paper-flaw-finder 文件夹原样下载到你的技能目录。如果已有同名技能，请先问我再覆盖。安装完成后，告诉我如何检查一篇论文、核对一处数据或批量比对公开论文。</div>
+        <div class="actions"><button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><span>复制安装指令</span></button><a class="external" href="https://github.com/Get-AI-Team/paper-flaw-finder#安装">安装说明 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <p class="hint">也可在终端执行</p>
+        <code>npx skills add Get-AI-Team/paper-flaw-finder</code>
+      </div>
     </div>
-    <figure>
-      <table class="digits">
-        <thead><tr><th scope="col">SLC7A11 过表达<br>+ RSL3</th><th scope="col">LGR4 抗体 + SLC7A11 过表达<br>+ RSL3</th></tr></thead>
-        <tbody>
-          <tr><td>19.<b>06906907</b></td><td>29.<b>06906907</b></td></tr>
-          <tr><td>14.<b>1955836</b></td><td>34.<b>1955836</b></td></tr>
-          <tr><td>15.<b>77327963</b></td><td>45.<b>77327963</b></td></tr>
-          <tr><td>19.99491094</td><td>30</td></tr>
-          <tr><td>36.<b>02288149</b></td><td>16.<b>02288149</b></td></tr>
-          <tr><td>27.<b>15909091</b></td><td>23.<b>15909091</b></td></tr>
-          <tr><td>28.<b>84764114</b></td><td>8.<b>84764114</b></td></tr>
-          <tr><td>21.<b>18965517</b></td><td>14.<b>18965517</b></td></tr>
-        </tbody>
-      </table>
-      <figcaption>图 5m，每个类器官中 EthD-1 染色面积的占比（%）。数据取自论文随附的 Source Data，原样照录。</figcaption>
-    </figure>
-  </article>
-</div></section>
+  </section>
 
-<section id="levels" class="band"><div class="in">
-  <h2>严格定级，逐条举证</h2>
-  <p class="lead">每条异常都先用单一操作失误去解释。解释不通、又有硬证据，才列为疑似伪造或疑似篡改，并写明还缺什么材料。</p>
-  <ol class="grades">
-    <li style="--c:var(--fab)"><h3>疑似伪造</h3><p>数据特征与真实测量不相容，指向编造、随机生成或由别的数据推算。</p><p>640 人的每日步数，像随机数一样均匀分布。</p></li>
-    <li style="--c:var(--fal)"><h3>疑似篡改</h3><p>真实材料被改动、挪用或有方向地取舍，单一失误无法解释。</p><p>照片翻转、调暗之后，标成另一只动物。</p></li>
-    <li style="--c:var(--unc)"><h3>存疑</h3><p>多种解释均成立，现有材料不足以区分。</p><p>p 写成 .041，重算是 .074，跨过了显著线。</p></li>
-    <li style="--c:var(--err)"><h3>一般差错</h3><p>单一操作失误即可解释，并有独立证据支持。</p><p>均值 5.92 算不出来，摘要里写的是 5.29。</p></li>
-    <li style="--c:var(--ok)"><h3>可合理解释</h3><p>有写明的，或学科通行的理由。</p><p>两张图共用对照，图注里已经写明。</p></li>
-  </ol>
-
-  <div class="flip">
-    <div class="pair">
-      <figure><img src="img/a.png" width="420" height="420" alt="图 A：合成的荧光细胞照片"><figcaption>图 A，对照组，24 小时</figcaption></figure>
-      <figure><img id="d" src="img/d.png" width="420" height="420" alt="图 D：另一张较暗的荧光细胞照片"><figcaption>图 D，给药组，48 小时</figcaption></figure>
-    </div>
-    <div>
-      <h3>这两张照片，来自两只不同的动物吗？</h3>
-      <p class="mute" id="flipnote" style="margin-top:14px">论文说是。看起来也确实不一样。</p>
-      <button class="line" id="flip" type="button">把图 D 翻过来</button>
-    </div>
-  </div>
-
-  <p class="mute" style="margin-top:30px;font-size:14px">照片和例子来自我们自编的<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">演示论文</a>和<a href="demo/">示例报告</a>，图片由程序合成。</p>
-</div></section>
-
-<section class="band soft"><div class="in two">
-  <h2>使用边界</h2>
-  <ul class="list">
-    <li><b>不作认定</b><span>“疑似”是对材料的判断。是否构成学术不端，由学校、期刊和主管部门调查认定。</span></li>
-    <li><b>不给人定级</b><span>一篇论文有多位作者，从论文里看不出是谁造成的。报告不打分，也不给学者和机构排名。</span></li>
-    <li><b>不保证查全</b><span>付费墙后的论文只能查撤稿记录。没有发现问题，不等于论文没有问题。</span></li>
-    <li><b>不查</b><span>抄袭、代写、署名争议。</span></li>
-    <li><b>不外传</b><span>脚本不上传你的文件，检索时只发出姓名、机构名和论文编号，查文献时会发出参考文献的标题、作者和 DOI。你用的 AI 模型会读到内容，审稿前请确认期刊允许。</span></li>
-  </ul>
-</div></section>
-
-<section id="install" class="band"><div class="in two">
-  <div>
-    <h2>装进你的 agent</h2>
-    <p class="lead">复制这段话，发给你在用的 AI agent。</p>
-  </div>
-  <div>
-    <div class="prompt" id="prompt">帮我安装「论文测谎仪」skill：把 https://github.com/Get-AI-Team/paper-lie-detector 里的 skills/paper-lie-detector 文件夹原样下载到你的 skill 目录。如果已有同名的，先问我再覆盖。装好后告诉我怎么用，再问我要查哪位学者、哪个机构，还是哪篇论文。</div>
-    <div class="go">
-      <button class="copy" type="button">复制安装 prompt</button>
-      <a href="https://github.com/Get-AI-Team/paper-lie-detector">在 GitHub 上查看</a>
-    </div>
-    <p class="after">习惯用命令行：<code>npx skills add Get-AI-Team/paper-lie-detector</code></p>
-    <p class="after">还没有能用 skill 的 agent？<a href="https://get-apikey.com/download?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=install">Get Run 桌面端</a>可以直接导入，支持 macOS、Windows 和 Linux。</p>
-  </div>
-</div></section>
+  <section class="wrap limits">
+    <h2>使用前须知</h2>
+    <details><summary>可以批量检查哪些论文？</summary><p>按作者、ORCID 或机构检索公开论文，确认文献范围后逐篇检查，再跨论文比对图片和数据。默认最多 60 篇。无法获取全文时，只查公开的更正、撤稿等记录。</p></details>
+    <details><summary>可以检查未发表的稿件吗？</summary><p>请先确认所在单位和期刊允许使用所选 AI 模型。模型会读取你提供的内容，联网核对文献会向 Crossref 和 doi.org 发送题名、作者和 DOI。未公开稿件在这一环节需要先征得你的同意。</p></details>
+    <details><summary>如何理解检查结果？</summary><p>复核等级只说明材料中的问题如何影响结论，不评价作者或机构。结果受可用材料和检查方法限制。工具不查文字重复率、代写或署名争议。</p></details>
+  </section>
 </main>
-
-<footer class="band"><div class="in">
-  <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=footer"><img src="img/get-run.svg" width="30" height="30" alt="">Get Run 支持的项目</a>
-  <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/CONTRIBUTING.md">参与贡献</a>
-  <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/LICENSE">MIT 许可</a>
-  <a href="en/" lang="en" hreflang="en">English</a>
+<footer><div class="wrap">
+  <a class="sponsor" href="https://get-apikey.com/?utm_source=paper-flaw-finder&amp;utm_medium=site&amp;utm_content=footer"><img src="img/get-run.svg" width="27" height="27" alt="">Get Run 开源项目</a>
+  <a href="https://github.com/Get-AI-Team/paper-flaw-finder/blob/main/CONTRIBUTING.md">参与贡献</a>
+  <a href="https://github.com/Get-AI-Team/paper-flaw-finder/blob/main/LICENSE">MIT 许可</a>
+  <a href="https://github.com/Get-AI-Team/paper-flaw-finder">GitHub</a>
 </div></footer>
 <p class="sr" id="live" role="status"></p>
-
 <script type="application/json" id="text">
-{"copied":"已复制，去粘贴吧","failed":"没能复制，请手动选中下面的文字",
-"flip":"把图 D 翻过来","unflip":"翻回去",
-"unflipped":"论文说是。看起来也确实不一样。",
-"flipped":"左右翻转、调回对比度之后，每个细胞都对得上。贴错文件，不会顺手把照片翻过来。",
-"scan":{"fab": "疑似伪造", "fal": "疑似篡改", "unc": "存疑"},
-"parallel":{"note":"差 5","x":"35 个数，按表格顺序",
-"a":[13,42.3,14.1,12.9,13.7,9.6,11.1,13.3,14.7,13.9,16.4,18.4,17.4,16.05,23.85,23.25,12.9,8.4,10.2,13.35,26.88,23.52,20.3,17.5,18.2,16.7,17.4,18.3,20.4,23.8,20.5,26.3,25.2,27.48,26.04],
-"b":[18,47.3,19.1,17.9,18.7,14.6,16.1,18.3,19.7,18.9,21.4,23.4,22.4,21.05,28.85,28.25,17.9,13.4,15.2,18.35,31.88,28.52,25.3,22.5,23.2,21.7,22.4,23.3,25.4,28.8,25.5,31.3,30.2,32.48,31.04]}}
+{"copied": "已复制安装指令", "failed": "请手动复制下方指令"}
 </script>
 <script src="main.js"></script>
 </body>

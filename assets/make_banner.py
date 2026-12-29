@@ -1,58 +1,64 @@
 #!/usr/bin/env python3
-"""生成 README 横幅和网站的社交分享图（后者需要 rsvg-convert）：一排方格是一个人的论文，指针在有问题的地方跳动。"""
-import math
+"""生成中英文仓库横幅和社交分享图，复用首页的复核示意图。"""
+import re
 import subprocess
 from pathlib import Path
 
-W, H, Y, TOP = 1280, 440, 352, 222
-INK, MUTE, LINE = "#14191d", "#5b6770", "#7b8790"
-FAB, FAL, UNC, ERR = "#b4231a", "#dd6b20", "#a88a12", "#3f7fa6"
-N, PITCH = 40, W / 40
-FLAGS = {4: (ERR, 10, 12), 11: (FAL, 40, 34), 18: (UNC, 20, 18), 26: (FAB, 64, 62), 34: (FAL, 40, 34)}  # 第几格: 颜色、幅度、宽度
+HERE = Path(__file__).parent
+SITE = HERE.parent / "site"
 
 
-def wave(x):
-    y = 1.9 * math.sin(x / 10) + 1.2 * math.sin(x / 4.1)
-    for i, (color, power, wide) in FLAGS.items():
-        d = x - (i + .5) * PITCH
-        y += power * math.exp(-(d / wide) ** 2) * (math.sin(x / 4.6) if color == FAB else math.cos(d / 5.2))
-    return y
+def banner(en):
+    """绘制论文节选、分布图与复算结果，返回独立的 SVG 文本。
 
-
-def path(x0, x1, color):
-    pts = " ".join(f"{x0 + k * 1.5:.1f},{Y - wave(x0 + k * 1.5):.1f}" for k in range(int((x1 - x0) / 1.5) + 2))
-    return f'<polyline fill="none" stroke="{color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="{pts}"/>'
-
-
-def svg(title, sub, labels):
-    sans = 'font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Segoe UI,sans-serif"'
-    serif = 'font-family="Songti SC,Noto Serif CJK SC,Source Serif 4,Georgia,serif"'
-    out, x = [], 0
-    for i in range(N):
-        out.append(f'<rect x="{i * PITCH + 2:.1f}" y="{TOP}" width="{PITCH - 4:.1f}" height="30" rx="3" fill="{FLAGS[i][0] if i in FLAGS else "#e4e9ea"}"/>')
-    for i, (color, power, wide) in FLAGS.items():
-        m = (i + .5) * PITCH
-        out += [path(x, m - wide * 1.7, LINE), path(m - wide * 1.7, m + wide * 1.7, color)]
-        x = m + wide * 1.7
-        if color in labels:
-            out.append(f'<text {sans} x="{m:.1f}" y="{TOP - 14}" font-size="17" font-weight="600" fill="{color}" text-anchor="middle">{labels[color]}</text>')
-    out.append(path(x, W, LINE))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{title}: {sub}">
-<rect width="{W}" height="{H}" rx="20" fill="#f5f7f7"/>
-<text {serif} x="64" y="108" font-size="60" font-weight="600" fill="{INK}">{sub}</text>
-<text {sans} x="66" y="154" font-size="24" fill="{MUTE}">{title}</text>
-<text {sans} x="1216" y="154" font-size="20" fill="{MUTE}" text-anchor="end">by Get Run</text>
-{"".join(out)}
-</svg>
+    Args:
+        en: 是否使用英文标题和说明。
+    """
+    page = (SITE / ("en/index.html" if en else "index.html")).read_text(encoding="utf-8")
+    # 直接复用网页曲线，防止示例统计量与分享图不一致。
+    plot = re.search(r'<svg class="plot".*?>(.*?)</svg>', page, re.S)[1]
+    icon = (SITE / "img/icon.svg").read_text().split('>', 1)[1].split('</svg>')[0]
+    name = "Paper Flaw Finder" if en else "论文查漏"
+    title = "Find the flaws" if en else "一个 Skill，"
+    title2 = "in your paper." if en else "找出论文里的漏洞"
+    detail = "Statistics, figures, source data and references" if en else "统计结果、图片、原始数据和参考文献"
+    result = "Recalculated" if en else "双侧检验复算"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="{name} · {title} {title2}">
+<rect width="1200" height="480" rx="12" fill="#fafaf5"/>
+<defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ccd8cf"/></pattern></defs>
+<rect x="674" y="34" width="495" height="408" fill="url(#dots)"/>
+<g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" fill="#142e29">
+<g transform="translate(68 62) scale(.66)">{icon}</g>
+<text x="126" y="93" font-size="28" font-weight="600">{name}</text>
+<g font-family="Songti SC,Noto Serif CJK SC,Georgia,serif" font-weight="bold" font-size="68">
+<text x="65" y="206">{title}</text>
+<path d="M{218 if en else 471} 302 Q{359 if en else 539} 289 {493 if en else 612} 298" stroke-width="10" fill="none" stroke="#f5db8c" stroke-linecap="round"/>
+<text x="65" y="290" fill="#0f5949">{title2}</text>
+</g>
+<text x="69" y="363" font-size="24" fill="#52635e">{detail}</text>
+<text x="69" y="418" font-size="19" fill="#52635e">Get Run  ·  MIT</text>
+<g transform="translate(725 73) rotate(-4)">
+<rect width="370" height="326" rx="5" fill="#eef0e7" stroke="#d8ddd4" transform="translate(53 -23) rotate(8)"/>
+<rect width="370" height="326" rx="5" fill="#fff" stroke="#cbd6d0"/>
+<text x="27" y="36" font-size="14" letter-spacing="2" fill="#52635e">REVIEW  /  09</text>
+<path d="M27 49H343" stroke="#cbd6d0"/>
+<path d="M182 91H304" stroke="#fce69d" stroke-width="20"/>
+<text x="32" y="100" font-family="Georgia,serif" font-size="30">t(46) = 1.78,   p = .038</text>
+<g transform="translate(20 125)" font-family="Georgia,serif">{plot}</g>
+</g>
+<g transform="translate(801 332) rotate(2.5)">
+<rect width="335" height="104" rx="4" fill="#fff2bf" stroke="#ecdfab"/>
+<text x="25" y="37" font-size="18" fill="#645629">{result}</text>
+<text x="25" y="79" font-family="Georgia,serif" font-weight="bold" font-size="33">p ≈ .082</text>
+</g></g></svg>
 '''
 
 
-here = Path(__file__).parent
-(here / "banner.svg").write_text(svg("论文测谎仪", "输入一个名字，一键排查学术不端", {FAB: "疑似伪造", FAL: "疑似篡改", UNC: "存疑"}), encoding="utf-8")
-(here / "banner.en.svg").write_text(svg("Paper Lie Detector", "One name. Their open papers, checked.", {FAB: "suspected fabrication", FAL: "suspected falsification", UNC: "unresolved"}), encoding="utf-8")
-
-# 分享图 1200×630：同一幅画面，放在更高的画布中央
-for name, src in (("og.png", "banner.svg"), ("og.en.png", "banner.en.svg")):
-    art = (here / src).read_text(encoding="utf-8").replace("<svg ", f'<svg y="{(672 - H) // 2}" width="{W}" height="{H}" ', 1)
-    page = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 672"><rect width="{W}" height="672" fill="#f5f7f7"/>{art}</svg>'
-    subprocess.run(["rsvg-convert", "-w", "1200", "-h", "630", "-o", str(here.parent / "site/img" / name)], input=page.encode(), check=True)
+if __name__ == "__main__":
+    for suffix in ("", ".en"):
+        art = banner(bool(suffix))
+        (HERE / f"banner{suffix}.svg").write_text(art, encoding="utf-8")
+        # 分享图使用 1200 × 630 的完整画布，仓库横幅保留较紧凑的比例。
+        inner = art.replace("<svg ", '<svg y="75" width="1200" height="480" ', 1)
+        page = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#fafaf5"/>{inner}</svg>'
+        subprocess.run(["rsvg-convert", "-w", "1200", "-h", "630", "-o", str(SITE / "img" / f"og{suffix}.png")], input=page.encode(), check=True)

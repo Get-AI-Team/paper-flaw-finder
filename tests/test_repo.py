@@ -33,6 +33,14 @@ class Repo(unittest.TestCase):
         for page, readme in (("site/index.html", "README.md"), ("site/en/index.html", "README.en.md")):
             f = ROOT / page
             html = f.read_text(encoding="utf-8")
+            # 首页直接跳到复核条目，报告重新生成后也要能定位到该证据。
+            demo = (f.parent / "demo/index.html").read_text(encoding="utf-8")
+            for anchor in re.findall(r'href="demo/#([^"]+)"', html):
+                self.assertIn(f'id="{anchor}"', demo)
+            meta = json.loads(re.search(r'type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+            self.assertEqual(meta["codeRepository"], "https://github.com/Get-AI-Team/paper-flaw-finder")
+            self.assertIn(f'rel="canonical" href="{meta["url"]}"', html)
+            self.assertNotIn('id="cases"', html)
             for link in re.findall(r'(?:src|srcset|href)="(?!https?:|#)([^"#]+)', html):
                 self.assertTrue((f.parent / link).exists(), f"{page} -> {link}")
             for path in re.findall(r"paper-flaw-finder/(?:blob|tree)/main/([^\"#]+)", html):
@@ -47,6 +55,7 @@ class Repo(unittest.TestCase):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(plugin["name"], market["plugins"][0]["name"])
+        self.assertTrue((ROOT / "skills" / plugin["name"] / "SKILL.md").is_file())
 
 
 if __name__ == "__main__":
